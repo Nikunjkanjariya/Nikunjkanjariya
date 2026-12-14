@@ -1,0 +1,18 @@
+The new HMI, monitoring server and engineering scripts are supplied as source
+under GNU GPL version 3. See GPL-3.0.txt. Kangsiyali engineering data and
+derived station drawings retain their existing ownership.
+
+libIEC61850 1.6.2.1, MZ Automation GmbH and contributors. The 64-bit DLL is
+included with its corresponding upstream source in engineering/third-party
+and the matching Windows build script in engineering/packaging. The build
+script applies the distribution's upstream source changes and build options.
+https://github.com/mz-automation/libiec61850
+https://support.mz-automation.de/doc/libiec61850/c/latest/
+
+CPython 3.13.14, Python Software Foundation and contributors. Windows
+runtime and bundled component notices are in runtime/LICENSE.txt.
+https://www.python.org/
+
+Distlib Windows executable launchers, Vinay Sajip and contributors.
+See distlib-LICENSE.txt and engineering/build_launchers.py.
+https://distlib.readthedocs.io/
