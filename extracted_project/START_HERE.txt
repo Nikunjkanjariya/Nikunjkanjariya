@@ -1,0 +1,148 @@
+KANGSIYALI SERVER-CUM-HMI
+Windows 10 / 11 x64     Engineering release 0.2.0
+Main OISERVM            Standby OISERVR
+
+FIRST RUN ON ONE WINDOWS TEST PC
+1. Right-click the ZIP in Explorer, choose Extract All, and open the extracted
+   folder. The Python runtime and MMS stack are included.
+2. Open Kangsiyali_Pair_FAT.exe. Two operator windows open, each connected to
+   its own local server. The header shows the node name and its current role.
+   On a fresh profile, OISERVM becomes active. OISERVR follows as standby.
+3. On the active window open Command desk. Choose Open / close, open a row and
+   choose its operation. Select FAT command shows the equipment and operation
+   for confirmation. Confirm FAT operation records the request. Watch Recent
+   FAT command history for the separate virtual feedback result.
+4. Repeat with Raise / lower or Other commands. Try Interlock denied, Local
+   mode, Invalid feedback quality, Withhold feedback and Reject operation.
+   Selection expires after 30 seconds. Closing an unconfirmed dialog cancels
+   its selection. The archive supplies the available operations for each row.
+5. In Alarm inbox, select Set FAT contact and Acknowledge. Inspect the same
+   occurrence on standby. Select Reset FAT contact on the active window.
+   Manual clear is available after return and acknowledgement. Include cleared
+   shows who acknowledged and cleared the alarm. The FAT contact is separately
+   identified from station alarms.
+6. Open Main and standby. Wait for the peer heartbeat and the checkpoint
+   time before using Transfer active role. Confirm the change and compare
+   both headers and the replicated alarm history. The former active becomes
+   standby. A new server term retires previous selections. A confirmed action
+   awaiting feedback at takeover is marked indeterminate and is never retried.
+7. Station server > Run MMS loopback test reads four typed objects. Each has
+   TEST quality. Closing an HMI window leaves its process running. In this
+   two-window exercise use Station server > Shut down local server on each
+   window to stop both. Reopen Kangsiyali_Pair_FAT.exe to resume the exercise.
+
+All command controls in this release use virtual equipment. Their results
+appear in FAT command history. The physical station and single-line indications
+receive no changes from the command desk. The dedicated FAT pair also keeps
+field telemetry acquisition disabled and uses separate test profiles.
+
+PROJECT AND COMMAND REVIEW
+The project is the Kangsiyali PACiS backup revision 5.3.124 with the station
+relay survey. The import retains 6,530 original point IDs and 46 screen
+entries. Forty-four contain converted graphics. Two are runtime-only shells.
+The single-line drawings support zoom and point inspection. Source IDs and
+legacy Kalavad spellings are retained alongside Sidheshwar Line 1 and 2.
+
+The control register contains 879 PACiS command points and 1,098 configured
+operations. These include 140 OPEN, 140 CLOSE, four RAISE and four LOWER
+labels. Search by equipment or bay and review the archive control-box checks.
+Command desk > Export command worksheet produces one row per operation, with
+columns for verified feedback, the approved interlock drawing and revision,
+the FAT result and the witness. The verification columns are blank for review.
+A positive virtual response does not verify an IED, wiring or field interlock.
+
+TWO PHYSICAL WINDOWS TEST PCS
+Use the following procedure on a separate test pair for Windows acceptance.
+The package runs a Windows service and presents a local HMI on each PC.
+
+1. Prepare a dedicated folder on an independently available Windows-compatible
+   SMB share accessible from both PCs. Use the same UNC directory on both.
+   It supplies the exclusive role lock and stores the latest two completed
+   history checkpoints. Both computer/service identities need read, create,
+   modify, replace and delete rights there. Limit writes to the station
+   machines and approved administrators. A drive letter mapped in an operator's
+   logon session is unsuitable for the service. A folder on the main PC alone
+   would also be lost when that PC fails.
+2. On the main test PC, start Station_Administration.exe with Run as
+   administrator. Choose 1, role M and the prepared UNC directory. Create a
+   local engineer account with a passphrase, then start the service. On the
+   second PC repeat with role R and the same directory.
+3. Open Kangsiyali_HMI.exe on each PC. Choose Sign in. Use Station
+   Administration option 4 on each PC to create named operator accounts or
+   reset a passphrase. Accounts are local to each PC. Viewer access permits
+   inspection, operator access permits alarm actions and FAT selections, and
+   engineer access also permits watch-list changes and role transfer.
+4. In Main and standby, verify one active owner, one standby, current peer
+   heartbeats and matching alarm history. Test service restart after reboot,
+   active-PC loss, return of the former active as standby, share interruption,
+   checkpoint integrity and planned transfer. Record observed recovery time
+   and the last recovered event. These checks remain pending on native Windows.
+5. Windows Services manages the Kangsiyali Station HMI service, which is set
+   for delayed automatic start. The HMI opens in Microsoft Edge or the
+   default browser. The machine data directory is
+   %ProgramData%\KangsiyaliStationHMI\Station. Startup exceptions are written
+   there to service-error.log. The service runs as NetworkService.
+
+Each PC keeps a local history database. A changed active database is copied
+to the share at a target interval of five seconds, or one second in the
+single-PC FAT exercise. Checkpoint creation and network transfer take
+additional time. An abrupt loss can lose changes after the last completed
+copy. Planned transfer publishes a final copy. Loss of arbitration places
+the workstations on hold. On takeover, station samples become invalid/old
+until fresh IED reads arrive. Review Main and standby for role and replica
+freshness. The dedicated FAT pair stores its data under
+%LOCALAPPDATA%\KangsiyaliStationHMI\PairFAT-02.
+
+STATION MONITORING AND ALARMS
+The 5,380 typed ST/MX candidates use read-only polling. Acquisition starts
+stopped. On an authorized engineering connection an engineer can select
+mapped points in Point register. Acquisition settings and endpoint decisions
+replicate with history. Resume read-only acquisition on activation is an
+explicit engineering option. BCPU23 has conflicting endpoints in the two
+source records and remains held until the correct site record is confirmed.
+
+Single-line markers default to unknown. Good, unflagged status can update a
+marker. Point details retain raw values, quality, clock flags, source time
+and receive time. Validate scaling for analog primary values. Polling targets
+a five-second cycle per IED and may miss brief transitions. Event history is
+a sampled sequence. Buffered reporting and station SOE acceptance are pending.
+The HMI and its MMS mirror listen on loopback. The machine HMI uses port
+18770 and the local MMS mirror uses 18102. The paired single-PC FAT launcher
+uses separate ports for each window and server.
+
+Alarm definitions shows all 3,264 archived rules. Alarm inbox evaluates 2,604
+supported Boolean rules on watched points with a good sampled input. It
+records occurrence, return and operator acknowledgement/clear. Input quality
+is displayed alongside the occurrence. Delays, dependent and other
+unsupported rules require engineering review. Audible horn operation, field
+alarm coverage and utility alarm philosophy require separate validation.
+
+PORTABLE MODE AND PACKAGED TESTS
+Install_Kangsiyali.exe optionally installs the HMI and FAT pair for the
+current user with Start Menu shortcuts. Kangsiyali_HMI.exe opens the station
+service when installed, or starts the portable server otherwise. A portable
+server uses the existing %LOCALAPPDATA%\KangsiyaliStationHMI\v0.1 history
+directory. Station Administration option 3 provisions a portable account.
+
+From the root of the extracted folder on an isolated Windows test PC:
+  runtime\python.exe engineering\test_station.py
+  runtime\python.exe engineering\test_operations.py
+  runtime\python.exe engineering\test_pair.py
+The scripts use temporary profiles and loopback endpoints. Close any prior
+instances of these test scripts first. The test pair uses 19970-19973,
+the station checks use 19312-19313 and the operator checks use 19984-19986.
+Windows share loss and power failure require the physical two-PC exercise.
+
+RELEASE ACCEPTANCE
+The two-process failover, role transfer, operator access, alarm lifecycle,
+virtual feedback, MMS loopback and browser interaction tests ran on Linux.
+The packaged executables, native-library exports and checksums were verified
+statically. Native Windows installation, service startup, SMB fencing and
+physical PC failover require acceptance on the target PCs.
+
+This is a FAT engineering release. The existing operational PACiS remains
+in service. Before operational replacement, reconcile the as-built station
+revision, command/feedback and interlock schedule, measurement scaling,
+reports, time synchronization, alarms and the two IEC 104 gateway mappings
+for remote control and SLDC indications. Live switchgear actuation and IEC
+104 gateway exchange are outside the delivered functionality.

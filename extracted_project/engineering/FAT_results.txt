@@ -1,0 +1,27 @@
+Kangsiyali 0.2.0 | Executed acceptance results
+
+Application logic, local protocol and HMI ran on an isolated Linux host. Windows services, Windows SMB and the physical station remain pending.
+
+Project import, IED loopback, dropped/restarted connection, time and quality propagation, conflict hold, history, CSV and local API regression.
+Linux isolated test.
+Ran 1 test in 11.631s
+
+OK
+
+Operator identity, role checks and passphrase reset across processes. Alarm quality and workflow. Command worksheet, selection expiry, session/term ownership and no replay.
+Linux isolated test.
+Ran 2 tests in 2.262s
+
+OK
+
+Main active, standby connected. A single writer holds the lock.
+Switchgear and auxiliary commands passed confirmation, rejection, cancellation, and feedback-timeout tests.
+Hard main-process loss, return of the main as standby, alarm replication, stale-selection rejection and planned transfer passed.
+Both protocol listeners returned the four expected MMS values with TEST quality.
+Loss of the test arbitration directory held both nodes; restoring it recovered a single owner.
+A corrupted checkpoint blocked promotion. Restoring the verified image recovered the alarm history.
+
+Archived drawing, zoom, renamed bay and linked point detail passed.
+Switchgear and raise/lower command filters, selection, interlock denial, confirmation and cancellation passed.
+Alarm set, acknowledgement, return, manual clear, history and MMS diagnostic passed.
+Planned transfer in the HMI and view-only command state on the returned standby passed.
